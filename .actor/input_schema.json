@@ -1,0 +1,63 @@
+{
+  "title": "Brazil KYB & Risk Pack Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "cnpjs": {
+      "title": "List of CNPJs",
+      "type": "array",
+      "description": "List of Brazilian CNPJs (masked or unmasked, numeric or alphanumeric). Example: ['19131243000197', '00.000.000/0001-91']",
+      "editor": "stringList",
+      "prefill": ["19131243000197"]
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Concurrent lookups against public open-data APIs (keep between 1 and 5 to respect community rate limits).",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "includeSanctions": {
+      "title": "Screen CEIS & CNEP Sanctions",
+      "type": "boolean",
+      "description": "Cross-check companies against official Portal da Transparência CEIS and CNEP open-data registries (no Gov.br/CPF key required).",
+      "default": true
+    },
+    "sanctionsCacheTtlDays": {
+      "title": "Sanctions Cache TTL (Days)",
+      "type": "integer",
+      "description": "How many days to reuse the cached CEIS/CNEP index in your Apify Key-Value Store. Set to 0 to force a fresh download on every run.",
+      "default": 7,
+      "minimum": 0,
+      "maximum": 30
+    },
+    "sanctionsCacheStoreName": {
+      "title": "Sanctions Cache Key-Value Store Name",
+      "type": "string",
+      "description": "Optional named Apify Key-Value Store in your account to persist the CEIS/CNEP sanctions index across runs. Leave empty to disable persistent caching.",
+      "default": "brazil-kyb-sanctions-cache",
+      "editor": "textfield"
+    },
+    "sanctionsCsvUrl": {
+      "title": "Custom Sanctions CSV/ZIP URL (Optional)",
+      "type": "string",
+      "description": "Optional direct URL to a custom CEIS/CNEP CSV or ZIP file overriding the official Portal da Transparência daily snapshot.",
+      "editor": "textfield"
+    },
+    "portalTransparenciaApiKey": {
+      "title": "Portal da Transparência API Key (Optional BYOK)",
+      "type": "string",
+      "description": "Optional personal 'chave-api-dados' token for live Portal da Transparência REST API queries. Leave empty to use zero-key official open-data snapshots.",
+      "isSecret": true,
+      "editor": "textfield"
+    },
+    "contactEmail": {
+      "title": "Contact Email for User-Agent (Optional)",
+      "type": "string",
+      "description": "Optional contact email included in the HTTP User-Agent header per BrasilAPI fair-use guidelines.",
+      "editor": "textfield"
+    }
+  },
+  "required": ["cnpjs"]
+}

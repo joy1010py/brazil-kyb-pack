@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "brazil-kyb-pack",
+  "title": "Brazil KYB & Risk Pack",
+  "description": "Zero-CPF Brazilian company KYB enrichment & compliance screening: validates numeric and alphanumeric CNPJs locally, fetches Receita Federal registration & QSA partners with 4-provider failover (BrasilAPI, Minha Receita, CNPJ.ws, OpenCNPJa), screens official Portal da Transparência CEIS/CNEP sanctions (open data + optional BYOK), and computes a deterministic 0-100 KYB risk score.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512
+}

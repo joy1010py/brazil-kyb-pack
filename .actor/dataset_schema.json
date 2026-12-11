@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "KYB Risk Overview",
+      "transformation": {
+        "fields": [
+          "cnpj",
+          "status",
+          "razao_social",
+          "situacao_cadastral",
+          "risk_score",
+          "risk_level",
+          "sanction_match",
+          "sanctions_checked",
+          "partners_count",
+          "source",
+          "risk_flags"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "cnpj": { "label": "CNPJ", "format": "text" },
+          "status": { "label": "Lookup Status", "format": "text" },
+          "razao_social": { "label": "Legal Name", "format": "text" },
+          "situacao_cadastral": { "label": "Status", "format": "text" },
+          "risk_score": { "label": "Risk Score", "format": "number" },
+          "risk_level": { "label": "Risk Level", "format": "text" },
+          "sanction_match": { "label": "Sanctioned", "format": "boolean" },
+          "sanctions_checked": { "label": "Sanctions Checked", "format": "boolean" },
+          "partners_count": { "label": "Partners (QSA)", "format": "number" },
+          "source": { "label": "Data Source", "format": "text" },
+          "risk_flags": { "label": "Risk Flags", "format": "array" }
+        }
+      }
+    }
+  }
+}

@@ -170,7 +170,7 @@ Score is capped at `100`: `LOW` (`0–19`), `MEDIUM` (`20–49`), `HIGH` (`50–
 ### 1. cURL (Synchronous Run & JSON Results)
 
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/YOUR_USERNAME~brazil-kyb-pack/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+curl -X POST "https://api.apify.com/v2/acts/joy1010~brazil-kyb-risk-pack/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "cnpjs": ["00000000000191", "19131243000197"],
@@ -182,7 +182,7 @@ curl -X POST "https://api.apify.com/v2/acts/YOUR_USERNAME~brazil-kyb-pack/run-sy
 ### 2. n8n (HTTP Request Node)
 
 1. Add an **HTTP Request** node (`POST`).
-2. **URL:** `https://api.apify.com/v2/acts/YOUR_USERNAME~brazil-kyb-pack/run-sync-get-dataset-items`
+2. **URL:** `https://api.apify.com/v2/acts/joy1010~brazil-kyb-risk-pack/run-sync-get-dataset-items`
 3. **Query Parameter:** `token` = `{{$credentials.apifyApiToken}}` (or `maxTotalChargeUsd` = `1.00` to cap spend).
 4. **JSON Body:**
 ```json

@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Brazil KYB & Risk Pack Output",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "KYB Risk Overview",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "fullDataset": {
+      "type": "string",
+      "title": "Full KYB Dataset (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
